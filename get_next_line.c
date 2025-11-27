@@ -6,11 +6,19 @@
 /*   By: clwenhaj <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 16:04:26 by clwenhaj          #+#    #+#             */
-/*   Updated: 2025/11/26 15:33:45 by clwenhaj         ###   ########.fr       */
+/*   Updated: 2025/11/26 16:00:12 by clwenhaj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+/*read_and_fill prend deux paramètres :
+
+fd : un descripteur de fichier à partir duquel lire.
+stash : une chaîne de caractères existante (potentiellement vide ou NULL) qui sert à accumuler ce qui a été lu.
+
+Lit dans le fichier et remplit stash jusqu'au prochain \n.
+Elle renvoie : un pointeur vers une chaîne contenant les données lues, éventuellement mise à jour.*/
 
 static char	*read_and_fill(int fd, char *stash)
 {
@@ -37,6 +45,14 @@ static char	*read_and_fill(int fd, char *stash)
 	return (stash);
 }
 
+/*
+extract_ine extrait la première ligne complète contenue dans stash, c’est-à-dire :
+
+tous les caractères jusqu’au premier \n inclus,
+
+ou jusqu’à la fin de stash s’il n’y a pas de \n.
+*/
+
 static char	*extract_line(char *stash)
 {
 	char	*line;
@@ -62,6 +78,9 @@ static char	*extract_line(char *stash)
 	return (line);
 }
 
+/*
+supprime la ligne déjà extraite du stash et renvoie ce qu’il reste après le premier \n. La fonction retourne le nouveau stash, c’est-à-dire le texte qui reste après avoir retiré la première ligne.
+*/
 static char	*clean_stash(char *stash)
 {
 	char	*new_stash;
